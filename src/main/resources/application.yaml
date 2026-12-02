@@ -1,6 +1,3 @@
 spring:
   application:
     name: spring-boot-final
-server:
-  servlet:
-    context-path: /api

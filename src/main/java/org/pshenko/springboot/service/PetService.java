@@ -1,6 +1,5 @@
 package org.pshenko.springboot.service;
 
-import org.pshenko.springboot.exception.pet.PetNotFoundException;
 import org.pshenko.springboot.exception.user.UserNotFoundException;
 import org.pshenko.springboot.mapper.PetMapper;
 import org.pshenko.springboot.model.Pet;
@@ -30,7 +29,7 @@ public class PetService {
 
     public PetResponse create(CreatePetRequest request) {
         User owner = userRepository.findById(request.userId())
-            .orElseThrow(() -> new UserNotFoundException("Пользователь с id=%d не найден".formatted(request.userId())));
+            .orElseThrow(() -> new UserNotFoundException("User with id=%d not found".formatted(request.userId())));
 
         Pet pet = petMapper.toPet(++idCounter, request);
         Pet savedPet = petRepository.save(pet);
@@ -43,16 +42,16 @@ public class PetService {
 
     public PetResponse getById(Long id) {
         Pet pet = petRepository.findById(id)
-            .orElseThrow(() -> new PetNotFoundException("Питомец с id=%d не найден".formatted(id)));
+            .orElseThrow(() -> new UserNotFoundException("Pet with id=%d not found".formatted(id)));
         return petMapper.toResponse(pet);
     }
 
     public PetResponse update(Long id, UpdatePetRequest request
     ) {
         Pet pet = petRepository.findById(id)
-            .orElseThrow(() -> new PetNotFoundException("Питомец с id=%d не найден".formatted(id)));
+            .orElseThrow(() -> new UserNotFoundException("Pet with id=%d not found".formatted(id)));
         User owner = userRepository.findById(pet.userId())
-            .orElseThrow(() -> new UserNotFoundException("Пользователь с id=%d не найден".formatted(pet.userId())));
+            .orElseThrow(() -> new UserNotFoundException("User with id=%d not found".formatted(pet.userId())));
 
         Pet updated = petMapper.updatePet(pet, request);
         Pet savedPet = petRepository.save(updated);
@@ -66,9 +65,9 @@ public class PetService {
 
     public void deleteById(Long id) {
         Pet pet = petRepository.findById(id)
-            .orElseThrow(() -> new PetNotFoundException("Питомец с id=%d не найден".formatted(id)));
+            .orElseThrow(() -> new UserNotFoundException("Pet with id=%d not found".formatted(id)));
         User owner = userRepository.findById(pet.userId())
-            .orElseThrow(() -> new UserNotFoundException("Пользователь с id=%d не найден".formatted(pet.userId())));
+            .orElseThrow(() -> new UserNotFoundException("User with id=%d not found".formatted(pet.userId())));
 
         owner.pets().removeIf(p -> Objects.equals(p.id(), id));
         userRepository.save(owner);

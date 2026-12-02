@@ -1,34 +1,23 @@
 package org.pshenko.springboot.mapper;
 
+import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
+import org.mapstruct.MappingConstants;
 import org.pshenko.springboot.model.Pet;
 import org.pshenko.springboot.web.dto.pet.CreatePetRequest;
 import org.pshenko.springboot.web.dto.pet.PetResponse;
 import org.pshenko.springboot.web.dto.pet.UpdatePetRequest;
-import org.springframework.stereotype.Component;
 
-@Component
-public class PetMapper {
-    public PetResponse toResponse(Pet pet) {
-        return new PetResponse(
-            pet.id(),
-            pet.name(),
-            pet.userId()
-        );
-    }
+@Mapper(componentModel = MappingConstants.ComponentModel.SPRING)
+public interface PetMapper {
 
-    public Pet toPet(Long petId, CreatePetRequest request) {
-        return new Pet(
-            petId,
-            request.name(),
-            request.userId()
-        );
-    }
+    PetResponse toResponse(Pet pet);
 
-    public Pet updatePet(Pet existing, UpdatePetRequest request) {
-        return new Pet(
-            existing.id(),
-            request.name(),
-            existing.userId()
-        );
-    }
+    @Mapping(target = "id", source = "petId")
+    Pet toPet(Long petId, CreatePetRequest request);
+
+    @Mapping(target = "id", source = "existing.id")
+    @Mapping(target = "name", source = "request.name")
+    @Mapping(target = "userId", source = "existing.userId")
+    Pet updatePet(Pet existing, UpdatePetRequest request);
 }

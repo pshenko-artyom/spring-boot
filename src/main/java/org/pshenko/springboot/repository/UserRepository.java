@@ -3,10 +3,7 @@ package org.pshenko.springboot.repository;
 import org.pshenko.springboot.model.User;
 import org.springframework.stereotype.Repository;
 
-import java.util.HashMap;
-import java.util.Map;
-import java.util.Objects;
-import java.util.Optional;
+import java.util.*;
 
 @Repository
 public class UserRepository {
@@ -32,5 +29,11 @@ public class UserRepository {
 
     public void deleteById(Long id) {
         users.remove(id);
+    }
+
+    public List<User> findAll() {
+        return users.values()
+            .stream()
+            .toList();
     }
 }

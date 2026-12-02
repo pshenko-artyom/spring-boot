@@ -1,52 +1,26 @@
 package org.pshenko.springboot.mapper;
 
+import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
+import org.mapstruct.MappingConstants;
 import org.pshenko.springboot.model.User;
 import org.pshenko.springboot.web.dto.user.CreateUserRequest;
 import org.pshenko.springboot.web.dto.user.UpdateUserRequest;
 import org.pshenko.springboot.web.dto.user.UserResponse;
-import org.springframework.stereotype.Component;
 
-import java.util.ArrayList;
+@Mapper(componentModel = MappingConstants.ComponentModel.SPRING)
+public interface UserMapper {
 
-@Component
-public class UserMapper {
+    UserResponse toResponse(User user);
 
-    private final PetMapper petMapper;
+    @Mapping(target = "id", source = "userId")
+    @Mapping(target = "pets", expression = "java(new ArrayList<>())")
+    User toUser(Long userId, CreateUserRequest request);
 
-    public UserMapper(PetMapper petMapper) {
-        this.petMapper = petMapper;
-    }
-
-    public UserResponse toResponse(User user) {
-        return new UserResponse(
-            user.id(),
-            user.name(),
-            user.email(),
-            user.age(),
-            user.pets()
-                .stream()
-                .map(petMapper::toResponse)
-                .toList()
-        );
-    }
-
-    public User toUser(Long userId, CreateUserRequest request) {
-        return new User(
-            userId,
-            request.name(),
-            request.email(),
-            request.age(),
-            new ArrayList<>()
-        );
-    }
-
-    public User updateUser(User existing, UpdateUserRequest request) {
-        return new User(
-            existing.id(),
-            request.name(),
-            request.email(),
-            request.age(),
-            existing.pets()
-        );
-    }
+    @Mapping(target = "id", source = "existing.id")
+    @Mapping(target = "name", source = "request.name")
+    @Mapping(target = "email", source = "request.email")
+    @Mapping(target = "age", source = "request.age")
+    @Mapping(target = "pets", source = "existing.pets")
+    User updateUser(User existing, UpdateUserRequest request);
 }

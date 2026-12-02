@@ -10,6 +10,8 @@ import org.pshenko.springboot.web.dto.user.UpdateUserRequest;
 import org.pshenko.springboot.web.dto.user.UserResponse;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 public class UserService {
     private final UserMapper userMapper;
@@ -26,7 +28,7 @@ public class UserService {
 
     public UserResponse create(CreateUserRequest request) {
         if (userRepository.existsByEmail(request.email())) {
-            throw new UserAlreadyExistsException("Пользователь с почтой %s уже существует".formatted(request.email()));
+            throw new UserAlreadyExistsException("User with email %s already exists".formatted(request.email()));
         }
         User user = userMapper.toUser(++idCounter, request);
         return userMapper.toResponse(userRepository.save(user));
@@ -34,21 +36,28 @@ public class UserService {
 
     public UserResponse getById(Long id) {
         User user = userRepository.findById(id)
-            .orElseThrow(() -> new UserNotFoundException("Пользователь с id=%d не найден".formatted(id)));
+            .orElseThrow(() -> new UserNotFoundException("User with id=%d not found".formatted(id)));
         return userMapper.toResponse(user);
     }
 
     public UserResponse update(Long id, UpdateUserRequest request) {
         User user = userRepository.findById(id)
-            .orElseThrow(() -> new UserNotFoundException("Пользователь с id=%d не найден".formatted(id)));
+            .orElseThrow(() -> new UserNotFoundException("User with id=%d not found".formatted(id)));
         User updated = userMapper.updateUser(user, request);
         return userMapper.toResponse(userRepository.save(updated));
     }
 
     public void delete(Long id) {
         userRepository.findById(id)
-            .orElseThrow(() -> new UserNotFoundException("Пользователь с id=%d не найден".formatted(id)));
+            .orElseThrow(() -> new UserNotFoundException("User with id=%d not found".formatted(id)));
         petService.deleteAllByUserId(id);
         userRepository.deleteById(id);
+    }
+
+    public List<UserResponse> getAll() {
+        return userRepository.findAll()
+            .stream()
+            .map(userMapper::toResponse)
+            .toList();
     }
 }
