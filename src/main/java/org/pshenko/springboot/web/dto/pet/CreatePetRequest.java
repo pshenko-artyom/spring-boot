@@ -7,7 +7,7 @@ import jakarta.validation.constraints.Positive;
 public record CreatePetRequest(
     @NotBlank(message = "Имя питомца не может быть пустым")
     String name,
-    @NotNull
+    @NotNull(message = "Идентификатор пользователя является обязательным")
     @Positive(message = "Идентификатор пользователя должен быть положительным")
     Long userId
 ) {
