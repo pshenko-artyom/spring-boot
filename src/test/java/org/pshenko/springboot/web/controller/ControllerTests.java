@@ -2,8 +2,6 @@ package org.pshenko.springboot.web.controller;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.pshenko.springboot.model.Pet;
-import org.pshenko.springboot.model.User;
 import org.pshenko.springboot.repository.PetRepository;
 import org.pshenko.springboot.repository.UserRepository;
 import org.pshenko.springboot.service.PetService;
@@ -70,7 +68,7 @@ class ControllerTests {
             .getResponse()
             .getContentAsString();
 
-        User user = jsonMapper.readValue(response, User.class);
+        UserResponse user = jsonMapper.readValue(response, UserResponse.class);
         mockMvc.perform(get("/users/" + user.id()))
             .andExpect(status().isOk())
             .andExpect(jsonPath("$.email").value("artyom@gmail.com"));
@@ -99,7 +97,7 @@ class ControllerTests {
             .getResponse()
             .getContentAsString();
 
-        Pet pet = jsonMapper.readValue(response, Pet.class);
+        PetResponse pet = jsonMapper.readValue(response, PetResponse.class);
         mockMvc.perform(get("/users/" + pet.userId()))
             .andExpect(status().isOk())
             .andExpect(jsonPath("$.name").value("Artyom"))
@@ -127,7 +125,7 @@ class ControllerTests {
             .getResponse()
             .getContentAsString();
 
-        User user = jsonMapper.readValue(response, User.class);
+        UserResponse user = jsonMapper.readValue(response, UserResponse.class);
         assertThat(user.pets().isEmpty());
     }
 
@@ -162,7 +160,10 @@ class ControllerTests {
         mockMvc.perform(post("/users")
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(jsonMapper.writeValueAsString(duplicateRequest)))
-            .andExpect(status().isConflict());
+            .andExpect(status().isConflict())
+            .andExpect(jsonPath("$.message").isNotEmpty())
+            .andExpect(jsonPath("$.detailedMessage").isNotEmpty())
+            .andExpect(jsonPath("$.errorTime").isNotEmpty());
     }
 
     @Test
@@ -177,6 +178,9 @@ class ControllerTests {
         mockMvc.perform(post("/pets")
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(jsonMapper.writeValueAsString(request)))
-            .andExpect(status().isNotFound());
+            .andExpect(status().isNotFound())
+            .andExpect(jsonPath("$.message").isNotEmpty())
+            .andExpect(jsonPath("$.detailedMessage").isNotEmpty())
+            .andExpect(jsonPath("$.errorTime").isNotEmpty());
     }
 }
