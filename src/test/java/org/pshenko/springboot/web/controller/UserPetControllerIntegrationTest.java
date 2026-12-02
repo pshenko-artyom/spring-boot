@@ -24,7 +24,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 @AutoConfigureMockMvc
 @SpringBootTest
-class ControllerTests {
+class UserPetControllerIntegrationTest {
 
     @Autowired
     private MockMvc mockMvc;
