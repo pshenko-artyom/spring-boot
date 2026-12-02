@@ -11,5 +11,4 @@ public record CreatePetRequest(
     @Positive(message = "Идентификатор пользователя должен быть положительным")
     Long userId
 ) {
-
 }
