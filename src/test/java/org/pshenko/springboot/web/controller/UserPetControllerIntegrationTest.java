@@ -126,7 +126,7 @@ class UserPetControllerIntegrationTest {
             .getContentAsString();
 
         UserResponse user = jsonMapper.readValue(response, UserResponse.class);
-        assertThat(user.pets().isEmpty());
+        assertThat(user.pets()).isEmpty();
     }
 
     @Test
