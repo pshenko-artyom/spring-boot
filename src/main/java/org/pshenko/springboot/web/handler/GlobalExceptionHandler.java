@@ -28,21 +28,21 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
     @ExceptionHandler(UserAlreadyExistsException.class)
     public ResponseEntity<ServerMessageError> handleUserAlreadyExistsException(UserAlreadyExistsException ex) {
         return ResponseEntity.status(HttpStatus.CONFLICT).body(
-            new ServerMessageError("Conflict exception", ex.getMessage(), LocalDateTime.now())
+            new ServerMessageError("Конфликт данных", ex.getMessage(), LocalDateTime.now())
         );
     }
 
     @ExceptionHandler(UserNotFoundException.class)
     public ResponseEntity<ServerMessageError> handleUserNotFoundException(UserNotFoundException ex) {
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(
-            new ServerMessageError("User not found", ex.getMessage(), LocalDateTime.now())
+            new ServerMessageError("Пользователь не найден", ex.getMessage(), LocalDateTime.now())
         );
     }
 
     @ExceptionHandler(PetNotFoundException.class)
     public ResponseEntity<ServerMessageError> handleUserNotFoundException(PetNotFoundException ex) {
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(
-            new ServerMessageError("Pet not found", ex.getMessage(), LocalDateTime.now())
+            new ServerMessageError("Питомец не найден", ex.getMessage(), LocalDateTime.now())
         );
     }
 
@@ -58,7 +58,7 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
             .map(error -> error.getField() + ": " + error.getDefaultMessage())
             .collect(Collectors.joining("; "));
         return ResponseEntity.status(status.value()).body(
-            new ServerMessageError("Validation Failed", message, LocalDateTime.now())
+            new ServerMessageError("Ошибка валидации", message, LocalDateTime.now())
         );
     }
 
@@ -71,16 +71,16 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         WebRequest request
     ) {
         return ResponseEntity.status(statusCode).body(
-            new ServerMessageError("Request exception", ex.getMessage(), LocalDateTime.now())
+            new ServerMessageError("Некорректный запрос", ex.getMessage(), LocalDateTime.now())
         );
     }
 
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ServerMessageError> handleException(Exception ex) {
-        log.error("Unexpected error occurred", ex);
+        log.error("Непредвиденная ошибка на сервере", ex);
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(
             new ServerMessageError(
-                "Internal server error", "Unexpected error occurred", LocalDateTime.now()
+                "Внутренняя ошибка сервера", "Непредвиденная ошибка на сервере", LocalDateTime.now()
             )
         );
     }
