@@ -36,4 +36,8 @@ public class UserRepository {
             .stream()
             .toList();
     }
+
+    public void clear() {
+        users.clear();
+    }
 }

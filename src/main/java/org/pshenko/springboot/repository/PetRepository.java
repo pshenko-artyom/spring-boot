@@ -32,4 +32,8 @@ public class PetRepository {
     public void deleteById(Long id) {
         pets.remove(id);
     }
+
+    public void clear() {
+        pets.clear();
+    }
 }
