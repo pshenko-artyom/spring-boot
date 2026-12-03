@@ -1,7 +1,9 @@
 package org.pshenko.springboot.exception.pet;
 
-public class PetNotFoundException extends RuntimeException {
-    public PetNotFoundException(String message){
+import jakarta.persistence.EntityNotFoundException;
+
+public class PetNotFoundException extends EntityNotFoundException {
+    public PetNotFoundException(String message) {
         super(message);
     }
 }

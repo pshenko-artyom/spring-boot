@@ -1,7 +1,9 @@
 package org.pshenko.springboot.exception.user;
 
-public class UserNotFoundException extends RuntimeException{
-    public UserNotFoundException(String message){
+import jakarta.persistence.EntityNotFoundException;
+
+public class UserNotFoundException extends EntityNotFoundException {
+    public UserNotFoundException(String message) {
         super(message);
     }
 }

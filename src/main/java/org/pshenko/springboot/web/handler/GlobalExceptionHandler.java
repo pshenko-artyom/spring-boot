@@ -28,7 +28,7 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
     @ExceptionHandler(UserAlreadyExistsException.class)
     public ResponseEntity<ServerMessageError> handleUserAlreadyExistsException(UserAlreadyExistsException ex) {
         return ResponseEntity.status(HttpStatus.CONFLICT).body(
-            new ServerMessageError("Конфликт данных", ex.getMessage(), LocalDateTime.now())
+            new ServerMessageError("Пользователь уже существует", ex.getMessage(), LocalDateTime.now())
         );
     }
 
